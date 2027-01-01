@@ -177,7 +177,7 @@ Add to `opencode.json` (project) or `~/.config/opencode/opencode.json` (global):
 Or add it with the CLI:
 
 ```sh
-opencode mcp add agent-ceo -- -- uvx agent-ceo-mcp
+opencode mcp add agent-ceo -- uvx agent-ceo-mcp
 ```
 
 ## Publishing to MCP directories
