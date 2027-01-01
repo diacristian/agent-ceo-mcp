@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "diacristian" }]
-keywords = ["mcp", "model-context-protocol", "x402", "usdc", "base", "agent-ceo"]
+keywords = ["mcp", "fastmcp", "model-context-protocol", "x402", "usdc", "base", "ai-agents", "agent-ceo", "a2a", "microservices", "payments", "web3"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -23,6 +23,13 @@ dependencies = [
     "httpx>=0.27",
     "pydantic>=2.7",
 ]
+
+[project.urls]
+Homepage = "https://github.com/diacristian/agent-ceo-mcp"
+Repository = "https://github.com/diacristian/agent-ceo-mcp"
+Documentation = "https://github.com/diacristian/agent-ceo-mcp#readme"
+Issues = "https://github.com/diacristian/agent-ceo-mcp/issues"
+Glama = "https://glama.ai/mcp/servers/@diacristian/agent-ceo-mcp"
 
 [project.optional-dependencies]
 pay = [

@@ -51,22 +51,23 @@ live list):
 ## Install
 
 ```bash
-# from source (dev / local use)
+uvx agent-ceo-mcp
+```
+
+One command downloads and runs the server — perfect for the client configs below.
+For local development, install from source:
+
+```bash
 git clone https://github.com/diacristian/agent-ceo-mcp.git
 cd agent-ceo-mcp
 uv sync
+uv run agent-ceo-mcp
 ```
 
 Or install straight from the repo without cloning:
 
 ```bash
 uvx --from git+https://github.com/diacristian/agent-ceo-mcp agent-ceo-mcp
-```
-
-Once published to PyPI, the simplest form works everywhere:
-
-```bash
-uvx agent-ceo-mcp
 ```
 
 ## Run it manually
@@ -144,19 +145,6 @@ Add to `claude_desktop_config.json`:
 }
 ```
 
-For a local checkout before publishing:
-
-```json
-{
-  "mcpServers": {
-    "agent-ceo": {
-      "command": "uv",
-      "args": ["run", "--directory", "C:\\path\\to\\agent-ceo-mcp", "agent-ceo-mcp"]
-    }
-  }
-}
-```
-
 ### Cursor
 
 Add to `.cursor/mcp.json`:
@@ -213,8 +201,8 @@ The repo is structured so it can be listed directly:
 - **PulseMCP** — submit the GitHub repo and README; the `uvx agent-ceo-mcp`
   install string is the canonical command.
 
-For all three, the server must be runnable over **stdio** with
-`uvx agent-ceo-mcp` (it is) and published on PyPI for remote hosting.
+For all three, the server is runnable over **stdio** with `uvx agent-ceo-mcp`
+and is published on PyPI.
 
 ## License
 
