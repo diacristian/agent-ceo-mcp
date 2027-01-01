@@ -36,11 +36,12 @@ agent -> tool("url-to-schema-extract-api", {payload, payment_tx})
 ## Live services
 
 The tool set is always derived from the manifest, so it changes as services come
-and go. Example of the current catalogue:
+and go. Example of the current catalogue (run the `list_services` tool for the
+live list):
 
 | Tool (slug)               | Service                  | Price       | Status  |
 | ------------------------- | ------------------------ | ----------- | ------- |
-| `url-to-schema-extract-api` | URL-to-Schema Extract API | 0.005 USDC  | running |
+| `url-to-schema-extract-api` | URL-to-Schema Extract API | 0.005 USDC  | ready |
 
 ## Requirements
 
@@ -74,6 +75,27 @@ uvx agent-ceo-mcp
 uv run agent-ceo-mcp        # stdio transport
 # or
 python -m agent_ceo_mcp
+```
+
+## Docker
+
+```bash
+docker build -t agent-ceo-mcp .
+docker run -i --rm agent-ceo-mcp
+```
+
+The server speaks MCP over stdio, so keep stdin attached (`-i`) and point the
+client at the container:
+
+```json
+{
+  "mcpServers": {
+    "agent-ceo": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "agent-ceo-mcp"]
+    }
+  }
+}
 ```
 
 ## Configuration (environment variables)
